@@ -10,7 +10,12 @@ TEXT = "I have 1 percent left. The fan is still spinning like it's paid hourly."
 
 def main() -> None:
     assert 1 <= len(TEXT) <= 280
-    target = Path(os.environ.get("MAKEFUN_OUTPUT_DIR", "/output"))
+    output_dir = (
+        os.environ.get("MAKEFUN_OUTPUT_DIR")
+        or os.environ.get("OUTPUT_DIR")
+        or "/output"
+    )
+    target = Path(output_dir)
     target.mkdir(parents=True, exist_ok=True)
     (target / "entry.txt").write_bytes(TEXT.encode("utf-8"))
     print(len(TEXT), file=sys.stderr)
